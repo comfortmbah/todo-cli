@@ -20,3 +20,18 @@ async function getTodos() {
 async function savedTodos(todos) {
   await fs.writeFile(file, JSON.stringify(todos, null, 2))
 };
+
+export async function addTodo(text) {
+  const todos = await getTodos();
+
+  const todo = {
+    id: Date.now(),
+    text,
+    completed: false,
+  }
+
+  todos.push(todo);
+
+  await savedTodos(todos);
+  console.log("Todo added successfuly!");
+}
