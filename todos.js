@@ -2,7 +2,7 @@ import fs from "node:fs/promises";
 
 const file = "todos.json";
 
-/* function that reads JSON file */
+/* reads JSON file */
 async function getTodos() {
   try {
     const data = await fs.readFile("file", "utf-8");
@@ -15,3 +15,8 @@ async function getTodos() {
     throw error;
   }
 }
+
+/* convert a file into JSON */
+async function savedTodos(todos) {
+  await fs.writeFile(file, JSON.stringify(todos, null, 2))
+};
