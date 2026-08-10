@@ -76,3 +76,9 @@ export async function deleteTodo(index) {
   await savedTodos(todos);
   console.log("Todo deleted successfully!");
 }
+
+/* clear all todos */
+export async function clearTodos() {
+  await savedTodos([]);
+  console.log("All todos deleted successfully!")
+}
