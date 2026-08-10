@@ -21,6 +21,7 @@ async function savedTodos(todos) {
   await fs.writeFile(file, JSON.stringify(todos, null, 2))
 };
 
+/* add a todo */
 export async function addTodo(text) {
   const todos = await getTodos();
 
