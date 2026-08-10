@@ -5,6 +5,10 @@ const text = process.argv[3];
 const index = Number(process.argv[3]);
 
 if (command === "add") {
+    if (!text) {
+        console.log("Please provide a text.")
+        process.exit(1);
+    }
     await addTodo(text);
 }
 
