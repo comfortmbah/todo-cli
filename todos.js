@@ -36,13 +36,29 @@ export async function addTodo(text) {
   console.log("Todo added successfuly!");
 }
 
+/* lists all todos */
 export async function listTodos() {
   const todos = await getTodos();
   console.log("=========TODOS==========");
   console.log();
 
   todos.forEach((todo, index) => {
-    const status = todo.completed ? "*" : "";
+    const status = todo.completed ? "✓" : "";
     console.log(`${index + 1}. [${status}] ${todo.text}`)
   })
+}
+
+/* marks a todo as completed */ 
+export async function completeTodo(index) {
+  const todos = await getTodos();
+  const todo = todos[index - 1];
+
+  if (!todo) {
+    console.log("Todo not found.");
+    return;
+  }
+
+  todo.completed = true;
+  await savedTodos(todos);
+  console.log("Todo marked as completed!")
 }
