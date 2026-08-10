@@ -1,7 +1,8 @@
-import { addTodo, listTodos, completeTodo } from "./todos.js";
+import { addTodo, listTodos, completeTodo, deleteTodo } from "./todos.js";
 
 const command = process.argv[2];
 const text = process.argv[3];
+const index = Number(process.argv[3]);
 
 if (command === "add") {
     await addTodo(text);
@@ -12,6 +13,9 @@ if (command === "list") {
 }
 
 if (command === "complete") {
-    const index = Number(process.argv[3]);
     await completeTodo(index);
+}
+
+if (command === "delete") {
+   await deleteTodo(index);
 }

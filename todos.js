@@ -62,3 +62,17 @@ export async function completeTodo(index) {
   await savedTodos(todos);
   console.log("Todo marked as completed!")
 }
+
+/* delete a todo */
+export async function deleteTodo(index) {
+  const todos = await getTodos();
+  const todo = todos[index - 1];
+
+  if (!todo) {
+    console.log("Todo not found.");
+  }
+
+  todos.splice(index - 1, 1)
+  await savedTodos(todos);
+  console.log("Todo deleted successfully!");
+}
