@@ -35,3 +35,4 @@ export async function addTodo(text) {
   await savedTodos(todos);
   console.log("Todo added successfuly!");
 }
+
