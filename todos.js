@@ -83,3 +83,16 @@ export async function clearTodos() {
   await savedTodos([]);
   console.log("All todos deleted successfully!")
 }
+
+/* lists pending todos */
+export async function listPendingTodos() {
+  const todos = await getTodos();
+
+  console.log("=======PENDING TODOS=======");
+  console.log();
+
+  const pendingTodos = todos.filter((todo) => !todo.completed);
+  pendingTodos.forEach((todo, index) => {
+    console.log(`${index + 1}. [] ${todo.text}`)
+  })
+}

@@ -3,5 +3,15 @@
     "id": 1786352755726,
     "text": "CLI Todo task",
     "completed": false
+  },
+  {
+    "id": 1786381431650,
+    "text": "HELLO TODOS",
+    "completed": true
+  },
+  {
+    "id": 1786381457151,
+    "text": "Slyvester is a backend developer",
+    "completed": false
   }
 ]
